@@ -31,4 +31,13 @@ public class BarangElektronik extends BarangTertinggal
         setStatus(2);
         System.out.println("Barang elektronik berhasil dikembalikan.");
     }
+    
+    
+    @Override
+    public String getInfoTeks() {
+    return super.getInfoTeks()
+            + "\nMerek            : " + merek
+            + "\nKondisi          : " + kondisi;
+}
+
 }

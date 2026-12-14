@@ -36,4 +36,12 @@ public class BarangNonElektronik extends BarangTertinggal
     public void verifikasiBarang() {
         System.out.println("Barang non-elektronik berhasil diverifikasi.");
     }
+
+    @Override
+    public String getInfoTeks() {
+    return super.getInfoTeks()
+            + "\nWarna            : " + warna
+            + "\nJenis Barang     : " + jenisBarang;
+}
+
 }

@@ -31,4 +31,12 @@ public class BarangDokumen extends BarangTertinggal
     public void verifikasiBarang() {
         System.out.println("Dokumen berhasil diverifikasi.");
     }
+
+    @Override
+    public String getInfoTeks() {
+    return super.getInfoTeks()
+            + "\nJenis Dokumen    : " + jenisDokumen
+            + "\nNama Pemilik     : " + namaPemilik;
+    }
+
 }

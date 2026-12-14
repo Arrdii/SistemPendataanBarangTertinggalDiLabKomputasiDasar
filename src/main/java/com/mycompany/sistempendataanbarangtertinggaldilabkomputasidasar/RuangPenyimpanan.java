@@ -18,4 +18,17 @@ public class RuangPenyimpanan implements Serializable {
         System.out.println("Nama Ruang : " + namaRuang);
         System.out.println("Kapasitas  : " + kapasitas + " barang");
     }
+
+    public String getNamaRuang() {
+        return namaRuang;
+    }
+
+    public int getKapasitas() {
+        return kapasitas;
+    }
+
+    public String getInfoTeks() {
+        return "Nama Ruang : " + namaRuang
+                + "\nKapasitas  : " + kapasitas + " barang";
+    }
 }

@@ -26,6 +26,8 @@ public class Petugas implements Serializable {
         System.out.println("NIP  : " + nip);
         System.out.println("Nama : " + nama);
     }
-}
-    
 
+    public String getInfoTeks() {
+        return "NIP  : " + nip + "\nNama : " + nama;
+    }
+}

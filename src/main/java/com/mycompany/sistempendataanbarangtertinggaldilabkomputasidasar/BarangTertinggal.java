@@ -52,4 +52,20 @@ public abstract class BarangTertinggal implements Serializable {
     }
 
     public abstract void prosesBarang();
+
+    public String getInfoTeks() {
+    String statusBarang;
+
+    if (status == 1) {
+        statusBarang = "Belum Diklaim";
+    } else {
+        statusBarang = "Sudah Dikembalikan";
+    }
+
+    return "Nama Barang      : " + namaBarang
+            + "\nLokasi Ditemukan : " + lokasiDitemukan
+            + "\nTanggal Ditemukan: " + tanggalDitemukan
+            + "\nStatus           : " + statusBarang;
+}
+
 }

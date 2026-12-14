@@ -179,4 +179,145 @@ public class PengelolaPendataanBarang {
             System.out.println("Gagal memuat data: " + e.getMessage());
         }
     }
+
+    // =====================================================
+    // METHOD HELPER GUI (mengembalikan String / angka agar
+    // bisa ditampilkan di Label & TextArea JavaFX).
+    // Method lama (CLI) tidak dihapus.
+    // =====================================================
+
+    public String getSemuaBarangTeks() {
+        if (daftarBarang.isEmpty()) {
+            return "Belum ada data barang.";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarBarang.size(); i++) {
+            sb.append("Nomor Barang: ").append(i + 1).append("\n")
+              .append(daftarBarang.get(i).getInfoTeks()).append("\n")
+              .append("---------------------------\n");
+        }
+        sb.append("Jumlah Barang: ").append(daftarBarang.size());
+        return sb.toString();
+    }
+
+    // Pencarian real-time (Live Search) untuk KeyEvent di GUI.
+    // Nomor barang yang ditampilkan tetap nomor aslinya agar
+    // konsisten dengan menu Transaksi.
+    public String cariBarangLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaBarangTeks();
+        }
+
+        String kunci = kataKunci.trim().toLowerCase();
+        StringBuilder sb = new StringBuilder();
+        int ditemukan = 0;
+
+        for (int i = 0; i < daftarBarang.size(); i++) {
+            BarangTertinggal b = daftarBarang.get(i);
+            if (b.getNamaBarang().toLowerCase().contains(kunci)) {
+                sb.append("Nomor Barang: ").append(i + 1).append("\n")
+                  .append(b.getInfoTeks()).append("\n")
+                  .append("---------------------------\n");
+                ditemukan++;
+            }
+        }
+
+        if (ditemukan == 0) {
+            return "Tidak ada barang yang cocok dengan kata kunci: \""
+                    + kataKunci + "\"";
+        }
+        sb.append("Ditemukan: ").append(ditemukan).append(" barang");
+        return sb.toString();
+    }
+
+    public int getJumlahBarangByStatus(int status) {
+        int jumlah = 0;
+        for (BarangTertinggal b : daftarBarang) {
+            if (b.getStatus() == status) {
+                jumlah++;
+            }
+        }
+        return jumlah;
+    }
+
+    public int getJumlahPetugas() {
+        return dataPetugas.size();
+    }
+
+    public int getKapasitasRuang() {
+        return ruangPenyimpanan.getKapasitas();
+    }
+
+    public String getInfoRuangTeks() {
+        return ruangPenyimpanan.getInfoTeks();
+    }
+
+    public String getSemuaPetugasTeks() {
+        if (dataPetugas.isEmpty()) {
+            return "Belum ada data petugas.";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (String nip : dataPetugas.keySet()) {
+            sb.append(dataPetugas.get(nip).getInfoTeks()).append("\n")
+              .append("---------------------------\n");
+        }
+        sb.append("Jumlah Petugas: ").append(dataPetugas.size());
+        return sb.toString();
+    }
+
+    public String bacaLogAktivitasTeks() {
+        File fileLog = new File("log_aktivitas.txt");
+        if (!fileLog.exists()) {
+            return "File log belum tersedia.";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        try (Scanner pembaca = new Scanner(fileLog)) {
+            while (pembaca.hasNextLine()) {
+                sb.append(pembaca.nextLine()).append("\n");
+            }
+        } catch (java.io.FileNotFoundException e) {
+            return "File log belum tersedia.";
+        }
+
+        if (sb.length() == 0) {
+            return "Belum ada catatan aktivitas.";
+        }
+        return sb.toString();
+    }
+
+    // Transaksi penanganan versi GUI: memvalidasi nomor & NIP,
+    // memanggil TransaksiPenanganan, lalu mengembalikan laporan teks.
+    public String prosesTransaksiTeks(int nomor, String nip,
+            TransaksiPenanganan transaksi)
+            throws KoleksiBarangTidakDitemukanException {
+
+        if (daftarBarang.isEmpty()) {
+            throw new KoleksiBarangTidakDitemukanException(
+                    "Belum ada data barang.");
+        }
+        if (nomor < 1 || nomor > daftarBarang.size()) {
+            throw new KoleksiBarangTidakDitemukanException(
+                    "Nomor barang tidak tersedia! (1 - "
+                    + daftarBarang.size() + ")");
+        }
+
+        Petugas petugas = cariPetugas(nip);
+        if (petugas == null) {
+            throw new KoleksiBarangTidakDitemukanException(
+                    "Petugas dengan NIP " + nip + " tidak ditemukan!");
+        }
+
+        BarangTertinggal barang = getBarang(nomor);
+        String hasil = transaksi.prosesPenangananTeks(petugas, barang);
+
+        catatAktivitas("Transaksi penanganan barang: "
+                + barang.getNamaBarang() + " oleh petugas "
+                + petugas.getNama() + ". Status akhir: "
+                + (barang.getStatus() == 1
+                        ? "Belum Diklaim" : "Sudah Dikembalikan"));
+        return hasil;
+    }
 }
