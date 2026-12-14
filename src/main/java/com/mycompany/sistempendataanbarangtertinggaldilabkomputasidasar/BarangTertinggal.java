@@ -11,6 +11,9 @@ public abstract class BarangTertinggal implements Serializable {
     private String tanggalDitemukan;
     private int status;
 
+    private String prioritas;
+    private String catatan;
+
     public BarangTertinggal(String namaBarang, String lokasiDitemukan,
             String tanggalDitemukan, int status) {
         this.namaBarang = namaBarang;
@@ -39,6 +42,22 @@ public abstract class BarangTertinggal implements Serializable {
         this.status = status;
     }
 
+    public String getPrioritas() {
+        return prioritas;
+    }
+
+    public void setPrioritas(String prioritas) {
+        this.prioritas = prioritas;
+    }
+
+    public String getCatatan() {
+        return catatan;
+    }
+
+    public void setCatatan(String catatan) {
+        this.catatan = catatan;
+    }
+
     public void tampilkanInfo() {
         System.out.println("Nama Barang     : " + namaBarang);
         System.out.println("Lokasi Ditemukan: " + lokasiDitemukan);
@@ -65,7 +84,9 @@ public abstract class BarangTertinggal implements Serializable {
     return "Nama Barang      : " + namaBarang
             + "\nLokasi Ditemukan : " + lokasiDitemukan
             + "\nTanggal Ditemukan: " + tanggalDitemukan
-            + "\nStatus           : " + statusBarang;
+            + "\nStatus           : " + statusBarang
+            + (prioritas == null ? "" : "\nPrioritas        : " + prioritas)
+            + (catatan == null || catatan.isEmpty() ? "" : "\nCatatan          : " + catatan);
 }
 
 }

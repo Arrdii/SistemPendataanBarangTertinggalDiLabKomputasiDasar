@@ -63,6 +63,27 @@ public class PengelolaPendataanBarang {
                 "Barang tidak ditemukan!");
     }
 
+    public boolean isBarangDuplikat(String nama, String lokasi, String tanggal) {
+        for (BarangTertinggal b : daftarBarang) {
+            if (b.getNamaBarang().equalsIgnoreCase(nama)
+                    && b.getLokasiDitemukan().equalsIgnoreCase(lokasi)
+                    && b.getTanggalDitemukan().equals(tanggal)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public java.util.List<String> getDaftarRingkasBarang() {
+        java.util.List<String> hasil = new ArrayList<>();
+        for (int i = 0; i < daftarBarang.size(); i++) {
+            BarangTertinggal b = daftarBarang.get(i);
+            hasil.add((i + 1) + " - " + b.getNamaBarang() + " ["
+                    + (b.getStatus() == 1 ? "Belum Diklaim" : "Sudah Dikembalikan") + "]");
+        }
+        return hasil;
+    }
+
     public BarangTertinggal getBarang(int nomor) {
         return daftarBarang.get(nomor - 1);
     }
@@ -180,12 +201,6 @@ public class PengelolaPendataanBarang {
         }
     }
 
-    // =====================================================
-    // METHOD HELPER GUI (mengembalikan String / angka agar
-    // bisa ditampilkan di Label & TextArea JavaFX).
-    // Method lama (CLI) tidak dihapus.
-    // =====================================================
-
     public String getSemuaBarangTeks() {
         if (daftarBarang.isEmpty()) {
             return "Belum ada data barang.";
@@ -201,9 +216,6 @@ public class PengelolaPendataanBarang {
         return sb.toString();
     }
 
-    // Pencarian real-time (Live Search) untuk KeyEvent di GUI.
-    // Nomor barang yang ditampilkan tetap nomor aslinya agar
-    // konsisten dengan menu Transaksi.
     public String cariBarangLiveTeks(String kataKunci) {
         if (kataKunci == null || kataKunci.trim().isEmpty()) {
             return getSemuaBarangTeks();
@@ -288,8 +300,6 @@ public class PengelolaPendataanBarang {
         return sb.toString();
     }
 
-    // Transaksi penanganan versi GUI: memvalidasi nomor & NIP,
-    // memanggil TransaksiPenanganan, lalu mengembalikan laporan teks.
     public String prosesTransaksiTeks(int nomor, String nip,
             TransaksiPenanganan transaksi)
             throws KoleksiBarangTidakDitemukanException {
