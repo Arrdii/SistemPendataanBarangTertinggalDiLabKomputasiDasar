@@ -12,9 +12,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import com.mycompany.sistempendataanbarangtertinggaldilabkomputasidasar.model.KoleksiBarangTidakDitemukanException;
 
-/**
- * Controller tab Transaksi: memproses penanganan barang oleh petugas.
- */
 public class TransaksiController extends ControllerTab {
 
     @FXML private TextField tfNomorBarang;

@@ -13,9 +13,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
-/**
- * Controller halaman login (Login.fxml).
- */
 public class LoginController {
 
     private static final String INFO_AWAL = "Tips: Tekan Enter untuk masuk, atau ESC untuk reset form.";
@@ -26,9 +23,6 @@ public class LoginController {
 
     private Consumer<String> aksiLoginBerhasil;
 
-    /**
-     * @param aksi dipanggil dengan username setelah login berhasil
-     */
     public void setOnLoginBerhasil(Consumer<String> aksi) {
         this.aksiLoginBerhasil = aksi;
     }

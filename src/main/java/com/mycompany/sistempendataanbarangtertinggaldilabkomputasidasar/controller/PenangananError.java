@@ -5,21 +5,11 @@ import com.mycompany.sistempendataanbarangtertinggaldilabkomputasidasar.model.Ko
 import com.mycompany.sistempendataanbarangtertinggaldilabkomputasidasar.util.DialogUtil;
 import java.io.IOException;
 
-/**
- * Titik tunggal penanganan error di Controller: menampilkan Alert yang sesuai
- * dengan jenis exception sehingga tidak ada blok catch yang menelan error.
- */
 public final class PenangananError {
 
     private PenangananError() {
     }
 
-    /**
-     * Menampilkan dialog sesuai jenis exception.
-     *
-     * @param e exception yang ditangkap Controller
-     * @return pesan kesalahan untuk status bar
-     */
     public static String tampilkan(Exception e) {
         String pesan = (e.getMessage() == null) ? e.getClass().getSimpleName() : e.getMessage();
 

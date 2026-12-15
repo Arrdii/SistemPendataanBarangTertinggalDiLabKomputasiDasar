@@ -13,9 +13,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-/**
- * Controller tab Petugas: menambah dan menampilkan petugas.
- */
 public class PetugasController extends ControllerTab {
 
     @FXML private TextField tfNip;

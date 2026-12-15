@@ -5,9 +5,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
 
-/**
- * Controller tab Log Aktivitas.
- */
 public class LogController extends ControllerTab {
 
     @FXML private TextArea taLog;

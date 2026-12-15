@@ -31,10 +31,6 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.util.StringConverter;
 
-/**
- * Controller form input barang (FormBarang.fxml). Aturan validasi domain
- * didelegasikan ke Model; controller hanya menampilkan indikatornya.
- */
 public class FormBarangController extends ControllerTab {
 
     @FXML private Label lblJudulForm;

@@ -6,9 +6,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 
-/**
- * Controller tab Data Barang: pencarian langsung dan daftar barang.
- */
 public class DataBarangController extends ControllerTab {
 
     @FXML private TextField tfCari;
@@ -19,9 +16,6 @@ public class DataBarangController extends ControllerTab {
         taDaftarBarang.setText(FormatTeks.daftarBarang(model, tfCari.getText()));
     }
 
-    /**
-     * Mengosongkan kolom pencarian tanpa memuat ulang daftar.
-     */
     public void bersihkanPencarian() {
         tfCari.clear();
     }

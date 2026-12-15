@@ -12,10 +12,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-/**
- * Controller dashboard utama (Dashboard.fxml). Bertugas mengoordinasikan
- * controller tab melalui {@link KonteksDashboard}.
- */
 public class DashboardController implements KonteksDashboard {
 
     @FXML private Label lblPetugasAktif;
@@ -30,11 +26,6 @@ public class DashboardController implements KonteksDashboard {
     private PengelolaPendataanBarang model;
     private Runnable aksiLogout;
 
-    /**
-     * Menyuntikkan Model ke dashboard dan seluruh controller tab (Dependency Injection).
-     *
-     * @param model objek Model bersama
-     */
     public void setModel(PengelolaPendataanBarang model) {
         this.model = model;
         for (ControllerTab tab : daftarTab()) {
@@ -43,16 +34,10 @@ public class DashboardController implements KonteksDashboard {
         perbaruiSemua();
     }
 
-    /**
-     * @param username nama petugas yang sedang login
-     */
     public void setPetugasAktif(String username) {
         lblPetugasAktif.setText("Petugas: " + username);
     }
 
-    /**
-     * @param aksi dipanggil setelah pengguna menyetujui logout
-     */
     public void setOnLogout(Runnable aksi) {
         this.aksiLogout = aksi;
     }
